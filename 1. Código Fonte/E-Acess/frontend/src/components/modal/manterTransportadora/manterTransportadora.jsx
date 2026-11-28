@@ -18,7 +18,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    carregarTransportadoras();
+    void carregarTransportadoras();
   }, []);
 
   async function carregarTransportadoras(termo = "") {
@@ -44,7 +44,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
 
   function handlePesquisar(e) {
     e.preventDefault();
-    carregarTransportadoras(termoBusca);
+    void carregarTransportadoras(termoBusca);
   }
 
   function iniciarNova() {
@@ -104,7 +104,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
         setMensagemSucesso("Transportadora atualizada com sucesso!");
         setTimeout(() => {
           setModo("LISTA");
-          carregarTransportadoras();
+          void carregarTransportadoras();
         }, 800);
       } else {
         // RN04: Retorna ao agendamento com a nova transportadora selecionada
@@ -145,7 +145,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
       }
 
       setMensagemSucesso("Transportadora excluída com sucesso!");
-      carregarTransportadoras();
+      void carregarTransportadoras();
       window.location.reload();
     } catch (erro) {
       setMensagemErro(erro.message);
@@ -166,7 +166,8 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
           <button
             type="button"
             className="transportadora-modal-fechar"
-            onClick={aoFechar}>
+            onClick={aoFechar}
+          >
             &times;
           </button>
         </header>
@@ -183,12 +184,14 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
             <div className="transportadora-barra-acoes">
               <form
                 onSubmit={handlePesquisar}
-                className="transportadora-pesquisa-form">
+                className="transportadora-pesquisa-form"
+              >
                 <input
                   type="text"
                   placeholder="Pesquisar por nome..."
                   value={termoBusca}
-                  onChange={(e) => setTermoBusca(e.target.value)}/>
+                  onChange={(e) => setTermoBusca(e.target.value)}
+                />
                 <button type="submit" className="transportadora-btn">
                   Pesquisar
                 </button>
@@ -196,7 +199,8 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
               <button
                 type="button"
                 className="transportadora-btn transportadora-btn-novo"
-                onClick={iniciarNova}>
+                onClick={iniciarNova}
+              >
                 + Nova Transportadora
               </button>
             </div>
@@ -229,21 +233,24 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
                           onClick={() => {
                             aoSelecionarTransportadora(t);
                             aoFechar();
-                          }}>
+                          }}
+                        >
                           Selecionar
                         </button>
                         <button
                           type="button"
                           className="transportadora-btn-acao"
                           title="Editar"
-                          onClick={() => iniciarEdicao(t)}>
+                          onClick={() => iniciarEdicao(t)}
+                        >
                           Editar
                         </button>
                         <button
                           type="button"
                           className="transportadora-btn-acao transportadora-btn-del"
                           title="Excluir"
-                          onClick={() => excluirTransportadora(t.id, t.nome)}>
+                          onClick={() => excluirTransportadora(t.id, t.nome)}
+                        >
                           Excluir
                         </button>
                       </td>
@@ -257,7 +264,8 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
               <button
                 type="button"
                 className="transportadora-btn"
-                onClick={aoFechar}>
+                onClick={aoFechar}
+              >
                 Fechar
               </button>
             </div>
@@ -274,7 +282,8 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Ex.: Transportes Alfa"
-                disabled={salvando}/>
+                disabled={salvando}
+              />
             </div>
 
             <div className="transportadora-modal-rodape">
@@ -282,13 +291,15 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
                 type="button"
                 className="transportadora-btn"
                 onClick={() => setModo("LISTA")}
-                disabled={salvando}>
+                disabled={salvando}
+              >
                 Voltar à Lista
               </button>
               <button
                 type="submit"
                 className="transportadora-btn transportadora-btn-salvar"
-                disabled={salvando}>
+                disabled={salvando}
+              >
                 {salvando
                   ? "A gravar..."
                   : transportadoraEmEdicao

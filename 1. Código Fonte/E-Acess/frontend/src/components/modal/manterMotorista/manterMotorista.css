@@ -84,7 +84,8 @@
   background-color: #cfcfcf;
 }
 
-.motorista-btn-novo, .motorista-btn-salvar {
+.motorista-btn-novo,
+.motorista-btn-salvar {
   background-color: lightblue;
   border: 1px solid rgb(0, 126, 168);
   color: #000;
@@ -93,7 +94,8 @@
   transition: all 0.3s ease;
 }
 
-.motorista-btn-novo:hover, .motorista-btn-salvar:hover {
+.motorista-btn-novo:hover,
+.motorista-btn-salvar:hover {
   background-color: rgb(0, 126, 168);
   color: #fff;
 }
@@ -105,7 +107,8 @@
   font-size: 0.9rem;
 }
 
-.motorista-tabela th, .motorista-tabela td {
+.motorista-tabela th,
+.motorista-tabela td {
   border: 1px solid #e0e0e0;
   padding: 8px 10px;
   text-align: left;

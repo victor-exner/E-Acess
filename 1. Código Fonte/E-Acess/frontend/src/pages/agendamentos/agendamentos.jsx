@@ -34,13 +34,13 @@ function Agendamentos() {
         const dados = await resposta.json();
         setAgendamentos(dados);
         setAgendamentosFiltrados(dados);
-      } catch (erro) {
+      } catch {
         setMensagemErro("Não foi possível carregar os agendamentos!");
       } finally {
         setCarregando(false);
       }
     }
-    carregarAgendamentos();
+    void carregarAgendamentos();
   }, []);
 
   function atualizarFiltro(event) {
@@ -138,7 +138,8 @@ function Agendamentos() {
             <button
               type="button"
               className="btn btn-novo-agendamento px-4"
-              onClick={() => navigate("/cadastrar-agendamento")}>
+              onClick={() => navigate("/cadastrar-agendamento")}
+            >
               + Novo agendamento
             </button>
           </header>
@@ -148,7 +149,10 @@ function Agendamentos() {
             <form onSubmit={filtrarAgendamentos}>
               <div className="filtros-grid">
                 <div>
-                  <label htmlFor="filtro-id" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-id"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     ID
                   </label>
                   <input
@@ -159,11 +163,15 @@ function Agendamentos() {
                     className="form-control form-control-sm filtro-input"
                     placeholder="ID"
                     value={filtros.id}
-                    onChange={atualizarFiltro}/>
+                    onChange={atualizarFiltro}
+                  />
                 </div>
 
                 <div>
-                  <label htmlFor="filtro-data" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-data"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     Data
                   </label>
                   <input
@@ -172,11 +180,15 @@ function Agendamentos() {
                     type="date"
                     className="form-control form-control-sm filtro-input"
                     value={filtros.data}
-                    onChange={atualizarFiltro}/>
+                    onChange={atualizarFiltro}
+                  />
                 </div>
 
                 <div>
-                  <label htmlFor="filtro-transportadora" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-transportadora"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     Transportadora
                   </label>
                   <input
@@ -186,11 +198,15 @@ function Agendamentos() {
                     className="form-control form-control-sm filtro-input"
                     placeholder="Transportadora"
                     value={filtros.transportadora}
-                    onChange={atualizarFiltro}/>
+                    onChange={atualizarFiltro}
+                  />
                 </div>
 
                 <div>
-                  <label htmlFor="filtro-motorista" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-motorista"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     Motorista
                   </label>
                   <input
@@ -200,11 +216,15 @@ function Agendamentos() {
                     className="form-control form-control-sm filtro-input"
                     placeholder="Motorista"
                     value={filtros.motorista}
-                    onChange={atualizarFiltro}/>
+                    onChange={atualizarFiltro}
+                  />
                 </div>
 
                 <div>
-                  <label htmlFor="filtro-placa" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-placa"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     Placa
                   </label>
                   <input
@@ -214,11 +234,15 @@ function Agendamentos() {
                     className="form-control form-control-sm filtro-input"
                     placeholder="Placa"
                     value={filtros.placa}
-                    onChange={atualizarFiltro}/>
+                    onChange={atualizarFiltro}
+                  />
                 </div>
 
                 <div>
-                  <label htmlFor="filtro-tipo-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-tipo-agendamento"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     Tipo
                   </label>
                   <select
@@ -226,7 +250,8 @@ function Agendamentos() {
                     name="tipoAgendamento"
                     className="form-select form-select-sm filtro-input"
                     value={filtros.tipoAgendamento}
-                    onChange={atualizarFiltro}>
+                    onChange={atualizarFiltro}
+                  >
                     <option value="">Todos</option>
                     <option value="expedicao">Expedição</option>
                     <option value="recebimento">Recebimento</option>
@@ -234,7 +259,10 @@ function Agendamentos() {
                 </div>
 
                 <div>
-                  <label htmlFor="filtro-status" className="form-label fw-bold texto-azul-escuro mb-1">
+                  <label
+                    htmlFor="filtro-status"
+                    className="form-label fw-bold texto-azul-escuro mb-1"
+                  >
                     Status
                   </label>
                   <select
@@ -242,7 +270,8 @@ function Agendamentos() {
                     id="filtro-status"
                     className="form-select form-select-sm filtro-input"
                     value={filtros.status}
-                    onChange={atualizarFiltro}>
+                    onChange={atualizarFiltro}
+                  >
                     <option value="">Todos</option>
                     <option value="ANDAMENTO">Andamento</option>
                     <option value="PENDENTE">Pendente</option>
@@ -254,13 +283,15 @@ function Agendamentos() {
                 <div className="d-flex align-items-end gap-2">
                   <button
                     type="submit"
-                    className="btn btn-sm filtro-btn flex-fill">
+                    className="btn btn-sm filtro-btn flex-fill"
+                  >
                     Filtrar
                   </button>
                   <button
                     type="button"
                     className="btn btn-sm filtro-btn flex-fill"
-                    onClick={limparFiltros}>
+                    onClick={limparFiltros}
+                  >
                     Limpar
                   </button>
                 </div>
@@ -307,7 +338,10 @@ function Agendamentos() {
                       <tr
                         key={agendamento.id}
                         className="agendamento-linha"
-                        onClick={() => navigate(`/editar-agendamento/${agendamento.id}`)}>
+                        onClick={() =>
+                          navigate(`/editar-agendamento/${agendamento.id}`)
+                        }
+                      >
                         <td className="ps-3 fw-bold">{agendamento.id}</td>
                         <td>{formatarData(agendamento.data)}</td>
                         <td>{agendamento.transportadora?.nome || "—"}</td>

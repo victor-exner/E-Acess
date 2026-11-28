@@ -149,7 +149,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
       className="simular-frete-fundo"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="simular-frete-titulo">
+      aria-labelledby="simular-frete-titulo"
+    >
       <section className="simular-frete-card">
         <h2 id="simular-frete-titulo" className="simular-frete-titulo">
           Simular frete
@@ -170,13 +171,15 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
               <button
                 type="button"
                 className="simular-frete-btn"
-                onClick={aoFechar}>
+                onClick={aoFechar}
+              >
                 Cancelar
               </button>
               <button
                 type="button"
                 className="simular-frete-btn simular-frete-btn-principal"
-                onClick={() => setAvisoSubstituicao(false)}>
+                onClick={() => setAvisoSubstituicao(false)}
+              >
                 Continuar
               </button>
             </div>
@@ -193,7 +196,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                 aoAlterar={alterar(setPeso, "peso")}
                 erro={erros.peso}
                 desabilitado={ocupado}
-                inputMode="decimal"/>
+                inputMode="decimal"
+              />
 
               <Campo
                 id="frete-distancia"
@@ -203,7 +207,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                 aoAlterar={alterar(setDistancia, "distancia")}
                 erro={erros.distancia}
                 desabilitado={ocupado}
-                inputMode="decimal"/>
+                inputMode="decimal"
+              />
 
               <fieldset className="simular-frete-grupo">
                 <legend>Dimensões da carga (m)</legend>
@@ -216,7 +221,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                     aoAlterar={alterar(setComprimento, "comprimento")}
                     erro={erros.comprimento}
                     desabilitado={ocupado}
-                    inputMode="decimal"/>
+                    inputMode="decimal"
+                  />
 
                   <Campo
                     id="frete-largura"
@@ -226,7 +232,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                     aoAlterar={alterar(setLargura, "largura")}
                     erro={erros.largura}
                     desabilitado={ocupado}
-                    inputMode="decimal"/>
+                    inputMode="decimal"
+                  />
 
                   <Campo
                     id="frete-altura"
@@ -236,7 +243,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                     aoAlterar={alterar(setAltura, "altura")}
                     erro={erros.altura}
                     desabilitado={ocupado}
-                    inputMode="decimal"/>
+                    inputMode="decimal"
+                  />
                 </div>
                 {erros.dimensao && (
                   <span className="simular-frete-erro-campo">
@@ -280,7 +288,8 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                 type="button"
                 className="simular-frete-btn"
                 onClick={aoFechar}
-                disabled={confirmando}>
+                disabled={confirmando}
+              >
                 Descartar
               </button>
 
@@ -289,14 +298,16 @@ function SimularFrete({ freteAtual, aoConfirmar, aoFechar }) {
                   type="button"
                   className="simular-frete-btn simular-frete-btn-principal"
                   onClick={confirmar}
-                  disabled={ocupado}>
+                  disabled={ocupado}
+                >
                   {confirmando ? "Vinculando..." : "Vincular ao agendamento"}
                 </button>
               ) : (
                 <button
                   type="submit"
                   className="simular-frete-btn simular-frete-btn-principal"
-                  disabled={ocupado}>
+                  disabled={ocupado}
+                >
                   {calculando ? "Calculando..." : "Calcular"}
                 </button>
               )}

@@ -40,8 +40,8 @@ function Login() {
       }
 
       sessionStorage.setItem("usuarioLogado", JSON.stringify(dados));
-      navigate("/agendamentos", { replace: true });
-    } catch (erro) {
+      void navigate("/agendamentos", { replace: true });
+    } catch {
       setMensagemErro("Não foi possível conectar ao servidor!");
     } finally {
       setCarregando(false);
@@ -72,7 +72,8 @@ function Login() {
                     value={login}
                     onChange={(event) => setLogin(event.target.value)}
                     required
-                    disabled={carregando}/>
+                    disabled={carregando}
+                  />
                 </div>
 
                 <div className="mb-4">
@@ -88,7 +89,8 @@ function Login() {
                     value={senha}
                     onChange={(event) => setSenha(event.target.value)}
                     required
-                    disabled={carregando}/>
+                    disabled={carregando}
+                  />
                 </div>
 
                 <div className="row">
@@ -96,7 +98,8 @@ function Login() {
                     <button
                       type="submit"
                       className="btn login-btn px-4 fw-bold"
-                      disabled={carregando}>
+                      disabled={carregando}
+                    >
                       {carregando ? "Entrando..." : "Entrar"}
                     </button>
                   </div>
@@ -104,7 +107,10 @@ function Login() {
               </form>
 
               {mensagemErro && (
-                <div className="alert alert-danger mt-3 mb-0 py-2 text-center" role="alert">
+                <div
+                  className="alert alert-danger mt-3 mb-0 py-2 text-center"
+                  role="alert"
+                >
                   {mensagemErro}
                 </div>
               )}

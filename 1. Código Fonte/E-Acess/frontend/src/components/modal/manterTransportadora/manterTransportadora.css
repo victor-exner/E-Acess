@@ -80,7 +80,8 @@
   background-color: #cfcfcf;
 }
 
-.transportadora-btn-novo, .transportadora-btn-salvar {
+.transportadora-btn-novo,
+.transportadora-btn-salvar {
   background-color: lightblue;
   border: 1px solid rgb(0, 126, 168);
   color: #000;
@@ -89,7 +90,8 @@
   transition: all 0.3s ease;
 }
 
-.transportadora-btn-novo:hover, .transportadora-btn-salvar:hover {
+.transportadora-btn-novo:hover,
+.transportadora-btn-salvar:hover {
   background-color: rgb(0, 126, 168);
   color: #fff;
 }
@@ -101,7 +103,8 @@
   font-size: 0.9rem;
 }
 
-.transportadora-tabela th, .transportadora-tabela td {
+.transportadora-tabela th,
+.transportadora-tabela td {
   border: 1px solid #e0e0e0;
   padding: 8px 10px;
   text-align: left;
@@ -127,7 +130,7 @@
   transition: all 0.3s ease;
 }
 
-.transportadora-btn-acao:hover{
+.transportadora-btn-acao:hover {
   background-color: #cfcfcf;
 }
 
