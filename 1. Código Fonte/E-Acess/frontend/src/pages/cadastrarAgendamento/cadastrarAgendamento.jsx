@@ -214,7 +214,6 @@ function CadastrarAgendamento() {
         <div className="row justify-content-center">
           <div className="col-12 col-lg-9 col-xl-8">
             <section className="novo-agendamento-card p-4">
-
               <header className="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
                 <h1 className="novo-agendamento-title h2 mb-0 fw-bold">
                   Novo agendamento
@@ -237,7 +236,10 @@ function CadastrarAgendamento() {
                     {/* COLUNA ESQUERDA */}
                     <div className="col-12 col-md-6 d-flex flex-column gap-3">
                       <div>
-                        <label htmlFor="data-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                        <label
+                          htmlFor="data-agendamento"
+                          className="form-label fw-bold texto-azul-escuro mb-1"
+                        >
                           Data do agendamento
                         </label>
                         <input
@@ -248,25 +250,33 @@ function CadastrarAgendamento() {
                           min={obterDataHoje()}
                           onChange={(event) => setData(event.target.value)}
                           required
-                          disabled={salvando}/>
+                          disabled={salvando}
+                        />
                       </div>
 
                       <div>
-                        <label htmlFor="transportadora-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                        <label
+                          htmlFor="transportadora-agendamento"
+                          className="form-label fw-bold texto-azul-escuro mb-1"
+                        >
                           Transportadora
                         </label>
                         <select
                           id="transportadora-agendamento"
                           className="form-select campo-input"
                           value={transportadoraId}
-                          onChange={(event) => setTransportadoraId(event.target.value)}
+                          onChange={(event) =>
+                            setTransportadoraId(event.target.value)
+                          }
                           required
-                          disabled={salvando}>
+                          disabled={salvando}
+                        >
                           <option value="">Selecione uma transportadora</option>
                           {transportadoras.map((transportadora) => (
                             <option
                               key={transportadora.id}
-                              value={transportadora.id}>
+                              value={transportadora.id}
+                            >
                               {transportadora.nome}
                             </option>
                           ))}
@@ -276,22 +286,29 @@ function CadastrarAgendamento() {
                           type="button"
                           className="btn btn-sm novoAgendamento-btns mt-2"
                           onClick={() => setGerenciandoTransportadora(true)}
-                          disabled={salvando}>
+                          disabled={salvando}
+                        >
                           Gerenciar transportadoras
                         </button>
                       </div>
 
                       <div>
-                        <label htmlFor="motorista-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                        <label
+                          htmlFor="motorista-agendamento"
+                          className="form-label fw-bold texto-azul-escuro mb-1"
+                        >
                           Motorista
                         </label>
                         <select
                           id="motorista-agendamento"
                           className="form-select campo-input"
                           value={motoristaId}
-                          onChange={(event) =>setMotoristaId(event.target.value)}
+                          onChange={(event) =>
+                            setMotoristaId(event.target.value)
+                          }
                           required
-                          disabled={salvando}>
+                          disabled={salvando}
+                        >
                           <option value="">Selecione um motorista</option>
                           {motoristas.map((motorista) => (
                             <option key={motorista.id} value={motorista.id}>
@@ -304,13 +321,17 @@ function CadastrarAgendamento() {
                           type="button"
                           className="btn btn-sm novoAgendamento-btns mt-2"
                           onClick={() => setGerenciandoMotorista(true)}
-                          disabled={salvando}>
+                          disabled={salvando}
+                        >
                           Gerenciar motoristas
                         </button>
                       </div>
 
                       <div>
-                        <label htmlFor="placa-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                        <label
+                          htmlFor="placa-agendamento"
+                          className="form-label fw-bold texto-azul-escuro mb-1"
+                        >
                           Placa do veículo
                         </label>
                         <input
@@ -329,23 +350,30 @@ function CadastrarAgendamento() {
                           minLength={7}
                           maxLength={7}
                           required
-                          disabled={salvando}/>
+                          disabled={salvando}
+                        />
                       </div>
                     </div>
 
                     {/* COLUNA DIREITA */}
                     <div className="col-12 col-md-6 d-flex flex-column gap-3">
                       <div>
-                        <label htmlFor="tipo-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                        <label
+                          htmlFor="tipo-agendamento"
+                          className="form-label fw-bold texto-azul-escuro mb-1"
+                        >
                           Tipo do agendamento
                         </label>
                         <select
                           id="tipo-agendamento"
                           className="form-select campo-input"
                           value={tipoAgendamento}
-                          onChange={(event) => setTipoAgendamento(event.target.value)}
+                          onChange={(event) =>
+                            setTipoAgendamento(event.target.value)
+                          }
                           required
-                          disabled={salvando}>
+                          disabled={salvando}
+                        >
                           <option value="">
                             Selecione o tipo do agendamento
                           </option>
@@ -355,18 +383,24 @@ function CadastrarAgendamento() {
                       </div>
 
                       <div>
-                        <label htmlFor="observacao-agendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                        <label
+                          htmlFor="observacao-agendamento"
+                          className="form-label fw-bold texto-azul-escuro mb-1"
+                        >
                           Descrição
                         </label>
                         <textarea
                           id="observacao-agendamento"
                           className="form-control campo-input"
                           value={observacao}
-                          onChange={(event) => setObservacao(event.target.value)}
+                          onChange={(event) =>
+                            setObservacao(event.target.value)
+                          }
                           placeholder="Descreva os detalhes do agendamento..."
                           rows={5}
                           maxLength={2000}
-                          disabled={salvando}/>
+                          disabled={salvando}
+                        />
                       </div>
 
                       {/* BOX FRETE (UC05) */}
@@ -394,7 +428,8 @@ function CadastrarAgendamento() {
                               setMensagemSucesso("");
                               setSimulandoFrete(true);
                             }}
-                            disabled={salvando}>
+                            disabled={salvando}
+                          >
                             Simular frete
                           </button>
                         </div>
@@ -404,13 +439,19 @@ function CadastrarAgendamento() {
 
                   {/* MENSAGENS DE RETORNO */}
                   {mensagemErro && (
-                    <div className="alert alert-danger mt-4 mb-0 py-2 text-center" role="alert">
+                    <div
+                      className="alert alert-danger mt-4 mb-0 py-2 text-center"
+                      role="alert"
+                    >
                       {mensagemErro}
                     </div>
                   )}
 
                   {mensagemSucesso && (
-                    <div className="alert alert-success mt-4 mb-0 py-2 text-center" role="status">
+                    <div
+                      className="alert alert-success mt-4 mb-0 py-2 text-center"
+                      role="status"
+                    >
                       {mensagemSucesso}
                     </div>
                   )}
@@ -421,14 +462,16 @@ function CadastrarAgendamento() {
                       type="button"
                       className="btn btn-outline-secondary fw-bold px-4"
                       onClick={cancelarCadastro}
-                      disabled={salvando}>
+                      disabled={salvando}
+                    >
                       Cancelar
                     </button>
 
                     <button
                       type="submit"
                       className="btn novoAgendamento-btns px-4"
-                      disabled={salvando}>
+                      disabled={salvando}
+                    >
                       {salvando ? "Salvando..." : "Salvar agendamento"}
                     </button>
                   </div>
@@ -443,19 +486,22 @@ function CadastrarAgendamento() {
         <SimularFrete
           freteAtual={frete}
           aoConfirmar={vincularFrete}
-          aoFechar={() => setSimulandoFrete(false)}/>
+          aoFechar={() => setSimulandoFrete(false)}
+        />
       )}
 
       {gerenciandoMotorista && (
         <ManterMotoristaModal
           aoFechar={() => setGerenciandoMotorista(false)}
-          aoSelecionarMotorista={vincularMotorista}/>
+          aoSelecionarMotorista={vincularMotorista}
+        />
       )}
 
       {gerenciandoTransportadora && (
         <ManterTransportadoraModal
           aoFechar={() => setGerenciandoTransportadora(false)}
-          aoSelecionarTransportadora={vincularTransportadora}/>
+          aoSelecionarTransportadora={vincularTransportadora}
+        />
       )}
     </div>
   );

@@ -87,7 +87,9 @@ function EditarAgendamento() {
     setAgendamento((atual) => ({
       ...atual,
       [name]:
-        name === "placa" ? value.toUpperCase().replace(/[^A-Z0-9]/g, "") : value,
+        name === "placa"
+          ? value.toUpperCase().replace(/[^A-Z0-9]/g, "")
+          : value,
     }));
 
     setMensagemErro("");
@@ -100,14 +102,19 @@ function EditarAgendamento() {
       (t) => String(t.id) === event.target.value,
     );
 
-    setAgendamento((atual) => ({ ...atual, transportadora: escolhida ?? null }));
+    setAgendamento((atual) => ({
+      ...atual,
+      transportadora: escolhida ?? null,
+    }));
     setMensagemErro("");
     setMensagemSucesso("");
   }
 
   // Troca o motorista escolhido no select
   function selecionarMotorista(event) {
-    const escolhido = motoristas.find((m) => String(m.id) === event.target.value);
+    const escolhido = motoristas.find(
+      (m) => String(m.id) === event.target.value,
+    );
 
     setAgendamento((atual) => ({ ...atual, motorista: escolhido ?? null }));
     setMensagemErro("");
@@ -137,7 +144,10 @@ function EditarAgendamento() {
           )
         : [...atuais, novaTransportadora];
     });
-    setAgendamento((atual) => ({ ...atual, transportadora: novaTransportadora }));
+    setAgendamento((atual) => ({
+      ...atual,
+      transportadora: novaTransportadora,
+    }));
     setMensagemErro("");
     setMensagemSucesso("");
   }
@@ -147,7 +157,10 @@ function EditarAgendamento() {
     event.preventDefault();
 
     // Validações: a data só é verificada se foi alterada (permite editar agendamentos antigos)
-    if (agendamento.data !== dataOriginal && agendamento.data < obterDataHoje()) {
+    if (
+      agendamento.data !== dataOriginal &&
+      agendamento.data < obterDataHoje()
+    ) {
       setMensagemErro("Não é possível agendar em datas passadas.");
       return;
     }
@@ -300,7 +313,10 @@ function EditarAgendamento() {
                       {/* COLUNA ESQUERDA */}
                       <div className="col-12 col-md-6 d-flex flex-column gap-3">
                         <div>
-                          <label htmlFor="data" className="form-label fw-bold texto-azul-escuro mb-1">
+                          <label
+                            htmlFor="data"
+                            className="form-label fw-bold texto-azul-escuro mb-1"
+                          >
                             Data
                           </label>
                           <input
@@ -311,11 +327,15 @@ function EditarAgendamento() {
                             value={agendamento.data ?? ""}
                             onChange={atualizarCampo}
                             required
-                            disabled={salvando}/>
+                            disabled={salvando}
+                          />
                         </div>
 
                         <div>
-                          <label htmlFor="transportadora" className="form-label fw-bold texto-azul-escuro mb-1">
+                          <label
+                            htmlFor="transportadora"
+                            className="form-label fw-bold texto-azul-escuro mb-1"
+                          >
                             Transportadora
                           </label>
                           <select
@@ -325,10 +345,16 @@ function EditarAgendamento() {
                             value={agendamento.transportadora?.id ?? ""}
                             onChange={selecionarTransportadora}
                             required
-                            disabled={salvando}>
-                            <option value="">Selecione uma transportadora</option>
+                            disabled={salvando}
+                          >
+                            <option value="">
+                              Selecione uma transportadora
+                            </option>
                             {transportadoras.map((transportadora) => (
-                              <option key={transportadora.id} value={transportadora.id}>
+                              <option
+                                key={transportadora.id}
+                                value={transportadora.id}
+                              >
                                 {transportadora.nome}
                               </option>
                             ))}
@@ -338,13 +364,17 @@ function EditarAgendamento() {
                             type="button"
                             className="btn btn-sm editarAgendamento-btns mt-2"
                             onClick={() => setGerenciandoTransportadora(true)}
-                            disabled={salvando}>
+                            disabled={salvando}
+                          >
                             Gerenciar transportadoras
                           </button>
                         </div>
 
                         <div>
-                          <label htmlFor="motorista" className="form-label fw-bold texto-azul-escuro mb-1">
+                          <label
+                            htmlFor="motorista"
+                            className="form-label fw-bold texto-azul-escuro mb-1"
+                          >
                             Motorista
                           </label>
                           <select
@@ -354,7 +384,8 @@ function EditarAgendamento() {
                             value={agendamento.motorista?.id ?? ""}
                             onChange={selecionarMotorista}
                             required
-                            disabled={salvando}>
+                            disabled={salvando}
+                          >
                             <option value="">Selecione um motorista</option>
                             {motoristas.map((motorista) => (
                               <option key={motorista.id} value={motorista.id}>
@@ -367,13 +398,17 @@ function EditarAgendamento() {
                             type="button"
                             className="btn btn-sm editarAgendamento-btns mt-2"
                             onClick={() => setGerenciandoMotorista(true)}
-                            disabled={salvando}>
+                            disabled={salvando}
+                          >
                             Gerenciar motoristas
                           </button>
                         </div>
 
                         <div>
-                          <label htmlFor="placa" className="form-label fw-bold texto-azul-escuro mb-1">
+                          <label
+                            htmlFor="placa"
+                            className="form-label fw-bold texto-azul-escuro mb-1"
+                          >
                             Placa do veículo
                           </label>
                           <input
@@ -386,7 +421,8 @@ function EditarAgendamento() {
                             value={agendamento.placa ?? ""}
                             onChange={atualizarCampo}
                             required
-                            disabled={salvando}/>
+                            disabled={salvando}
+                          />
                         </div>
                       </div>
 
@@ -394,7 +430,10 @@ function EditarAgendamento() {
                       <div className="col-12 col-md-6 d-flex flex-column gap-3">
                         <div className="row g-2">
                           <div className="col-12 col-sm-6">
-                            <label htmlFor="status" className="form-label fw-bold texto-azul-escuro mb-1">
+                            <label
+                              htmlFor="status"
+                              className="form-label fw-bold texto-azul-escuro mb-1"
+                            >
                               Status
                             </label>
                             <select
@@ -404,7 +443,8 @@ function EditarAgendamento() {
                               value={agendamento.status ?? "PENDENTE"}
                               onChange={atualizarCampo}
                               required
-                              disabled={salvando}>
+                              disabled={salvando}
+                            >
                               <option value="PENDENTE">Pendente</option>
                               <option value="ANDAMENTO">Andamento</option>
                               <option value="CONCLUIDO">Concluído</option>
@@ -412,7 +452,10 @@ function EditarAgendamento() {
                           </div>
 
                           <div className="col-12 col-sm-6">
-                            <label htmlFor="tipoAgendamento" className="form-label fw-bold texto-azul-escuro mb-1">
+                            <label
+                              htmlFor="tipoAgendamento"
+                              className="form-label fw-bold texto-azul-escuro mb-1"
+                            >
                               Tipo
                             </label>
                             <select
@@ -420,14 +463,17 @@ function EditarAgendamento() {
                               name="coleta"
                               className="form-select campo-input"
                               value={String(agendamento.coleta)}
-                              onChange={(event) => {setAgendamento((atual) => ({
-                                  ...atual, coleta: event.target.value === "true",
+                              onChange={(event) => {
+                                setAgendamento((atual) => ({
+                                  ...atual,
+                                  coleta: event.target.value === "true",
                                 }));
                                 setMensagemErro("");
                                 setMensagemSucesso("");
                               }}
                               required
-                              disabled={salvando}>
+                              disabled={salvando}
+                            >
                               <option value="false">Recebimento</option>
                               <option value="true">Expedição</option>
                             </select>
@@ -435,7 +481,10 @@ function EditarAgendamento() {
                         </div>
 
                         <div>
-                          <label htmlFor="observacao" className="form-label fw-bold texto-azul-escuro mb-1">
+                          <label
+                            htmlFor="observacao"
+                            className="form-label fw-bold texto-azul-escuro mb-1"
+                          >
                             Observação
                           </label>
                           <textarea
@@ -446,7 +495,8 @@ function EditarAgendamento() {
                             value={agendamento.observacao ?? ""}
                             onChange={atualizarCampo}
                             placeholder="Informe as observações do agendamento"
-                            disabled={salvando}/>
+                            disabled={salvando}
+                          />
                         </div>
 
                         {/* BOX FRETE (UC05) */}
@@ -469,7 +519,8 @@ function EditarAgendamento() {
                                 setMensagemSucesso("");
                                 setSimulandoFrete(true);
                               }}
-                              disabled={salvando}>
+                              disabled={salvando}
+                            >
                               Simular frete
                             </button>
                           </div>
@@ -479,13 +530,19 @@ function EditarAgendamento() {
 
                     {/* MENSAGENS DE RETORNO */}
                     {mensagemErro && (
-                      <div className="alert alert-danger mt-4 mb-0 py-2 text-center" role="alert">
+                      <div
+                        className="alert alert-danger mt-4 mb-0 py-2 text-center"
+                        role="alert"
+                      >
                         {mensagemErro}
                       </div>
                     )}
 
                     {mensagemSucesso && (
-                      <div className="alert alert-success mt-4 mb-0 py-2 text-center" role="status">
+                      <div
+                        className="alert alert-success mt-4 mb-0 py-2 text-center"
+                        role="status"
+                      >
                         {mensagemSucesso}
                       </div>
                     )}
@@ -496,14 +553,16 @@ function EditarAgendamento() {
                         type="button"
                         className="btn btn-outline-secondary fw-bold px-4"
                         onClick={() => navigate("/agendamentos")}
-                        disabled={salvando}>
+                        disabled={salvando}
+                      >
                         Voltar
                       </button>
 
                       <button
                         type="submit"
                         className="btn editarAgendamento-btns px-4"
-                        disabled={salvando}>
+                        disabled={salvando}
+                      >
                         {salvando ? "Salvando..." : "Atualizar Agendamento"}
                       </button>
                     </div>
@@ -519,19 +578,22 @@ function EditarAgendamento() {
         <SimularFrete
           freteAtual={agendamento.frete}
           aoConfirmar={vincularFrete}
-          aoFechar={() => setSimulandoFrete(false)}/>
+          aoFechar={() => setSimulandoFrete(false)}
+        />
       )}
 
       {gerenciandoMotorista && (
         <ManterMotoristaModal
           aoFechar={() => setGerenciandoMotorista(false)}
-          aoSelecionarMotorista={vincularMotorista}/>
+          aoSelecionarMotorista={vincularMotorista}
+        />
       )}
 
       {gerenciandoTransportadora && (
         <ManterTransportadoraModal
           aoFechar={() => setGerenciandoTransportadora(false)}
-          aoSelecionarTransportadora={vincularTransportadora}/>
+          aoSelecionarTransportadora={vincularTransportadora}
+        />
       )}
     </div>
   );

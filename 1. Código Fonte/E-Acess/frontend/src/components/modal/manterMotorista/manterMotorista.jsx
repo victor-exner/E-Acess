@@ -242,21 +242,24 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
                           onClick={() => {
                             aoSelecionarMotorista(m);
                             aoFechar();
-                          }}>
+                          }}
+                        >
                           Selecionar
                         </button>
                         <button
                           type="button"
                           className="motorista-btn-acao"
                           title="Editar"
-                          onClick={() => iniciarEdicao(m)}>
+                          onClick={() => iniciarEdicao(m)}
+                        >
                           Editar
                         </button>
                         <button
                           type="button"
                           className="motorista-btn-acao motorista-btn-del"
                           title="Excluir"
-                          onClick={() => excluirMotorista(m.id, m.nome)}>
+                          onClick={() => excluirMotorista(m.id, m.nome)}
+                        >
                           Excluir
                         </button>
                       </td>
@@ -270,7 +273,8 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
               <button
                 type="button"
                 className="motorista-btn"
-                onClick={aoFechar}>
+                onClick={aoFechar}
+              >
                 Fechar
               </button>
             </div>
@@ -287,7 +291,8 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Ex.: José Souza"
-                disabled={salvando}/>
+                disabled={salvando}
+              />
             </div>
 
             <div className="motorista-campo">
@@ -297,12 +302,15 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
                 type="text"
                 required
                 value={documento}
-                onChange={(e) => setDocumento(e.target.value.replace(/\D/g, ""))}
+                onChange={(e) =>
+                  setDocumento(e.target.value.replace(/\D/g, ""))
+                }
                 inputMode="numeric"
                 minLength={11}
                 maxLength={11}
                 placeholder="Ex.: 12345678901"
-                disabled={salvando}/>
+                disabled={salvando}
+              />
             </div>
 
             <div className="motorista-modal-rodape">
@@ -310,13 +318,15 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
                 type="button"
                 className="motorista-btn"
                 onClick={() => setModo("LISTA")}
-                disabled={salvando}>
+                disabled={salvando}
+              >
                 Voltar à Lista
               </button>
               <button
                 type="submit"
                 className="motorista-btn motorista-btn-salvar"
-                disabled={salvando}>
+                disabled={salvando}
+              >
                 {salvando
                   ? "A gravar..."
                   : motoristaEmEdicao
