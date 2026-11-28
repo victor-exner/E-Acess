@@ -34,13 +34,13 @@ function Agendamentos() {
         const dados = await resposta.json();
         setAgendamentos(dados);
         setAgendamentosFiltrados(dados);
-      } catch (erro) {
+      } catch {
         setMensagemErro("Não foi possível carregar os agendamentos!");
       } finally {
         setCarregando(false);
       }
     }
-    carregarAgendamentos();
+    void carregarAgendamentos();
   }, []);
 
   function atualizarFiltro(event) {

@@ -40,8 +40,8 @@ function Login() {
       }
 
       sessionStorage.setItem("usuarioLogado", JSON.stringify(dados));
-      navigate("/agendamentos", { replace: true });
-    } catch (erro) {
+      void navigate("/agendamentos", { replace: true });
+    } catch {
       setMensagemErro("Não foi possível conectar ao servidor!");
     } finally {
       setCarregando(false);

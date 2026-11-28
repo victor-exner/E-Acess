@@ -10,7 +10,7 @@ function Navbar() {
 
   function sair() {
     sessionStorage.removeItem("usuarioLogado");
-    navigate("/login");
+    void navigate("/login");
   }
 
   return (
@@ -18,7 +18,7 @@ function Navbar() {
       <nav className="navbar navbar-custom px-4 py-2">
         <div className="container-fluid d-flex justify-content-between align-items-center">
           <a className="navbar-brand d-flex align-items-center m-0" href="#/" onClick={(e) => {e.preventDefault();
-              if (usuarioLogado) navigate("/agendamentos");
+              if (usuarioLogado) void navigate("/agendamentos");
             }}>
             <img src={logo} alt="E-Acess" className="logo-img" />
           </a>

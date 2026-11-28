@@ -18,7 +18,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    carregarTransportadoras();
+    void carregarTransportadoras();
   }, []);
 
   async function carregarTransportadoras(termo = "") {
@@ -44,7 +44,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
 
   function handlePesquisar(e) {
     e.preventDefault();
-    carregarTransportadoras(termoBusca);
+    void carregarTransportadoras(termoBusca);
   }
 
   function iniciarNova() {
@@ -104,7 +104,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
         setMensagemSucesso("Transportadora atualizada com sucesso!");
         setTimeout(() => {
           setModo("LISTA");
-          carregarTransportadoras();
+          void carregarTransportadoras();
         }, 800);
       } else {
         // RN04: Retorna ao agendamento com a nova transportadora selecionada
@@ -145,7 +145,7 @@ function ManterTransportadoraModal({ aoFechar, aoSelecionarTransportadora }) {
       }
 
       setMensagemSucesso("Transportadora excluída com sucesso!");
-      carregarTransportadoras();
+      void carregarTransportadoras();
       window.location.reload();
     } catch (erro) {
       setMensagemErro(erro.message);

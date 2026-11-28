@@ -19,7 +19,7 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
   const [salvando, setSalvando] = useState(false);
 
   useEffect(() => {
-    carregarMotoristas();
+    void carregarMotoristas();
   }, []);
 
   async function carregarMotoristas(termo = "") {
@@ -45,7 +45,7 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
 
   function handlePesquisar(e) {
     e.preventDefault();
-    carregarMotoristas(termoBusca);
+    void carregarMotoristas(termoBusca);
   }
 
   function iniciarNovo() {
@@ -115,7 +115,7 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
         setMensagemSucesso("Motorista atualizado com sucesso!");
         setTimeout(() => {
           setModo("LISTA");
-          carregarMotoristas();
+          void carregarMotoristas();
         }, 800);
       } else {
         // RN05: Retorna ao agendamento com o novo motorista selecionado
@@ -156,7 +156,7 @@ function ManterMotoristaModal({ aoFechar, aoSelecionarMotorista }) {
       }
 
       setMensagemSucesso("Motorista excluído com sucesso!");
-      carregarMotoristas();
+      void carregarMotoristas();
       window.location.reload();
     } catch (erro) {
       setMensagemErro(erro.message);

@@ -68,7 +68,7 @@ function CadastrarAgendamento() {
 
         setTransportadoras(dadosTransportadoras);
         setMotoristas(dadosMotoristas);
-      } catch (erro) {
+      } catch {
         setMensagemErro(
           "Erro ao carregar os dados. Verifique o backend e a configuração de CORS.",
         );
@@ -77,7 +77,7 @@ function CadastrarAgendamento() {
       }
     }
 
-    carregarOpcoes();
+    void carregarOpcoes();
   }, []);
 
   // Cadastra o agendamento
@@ -160,9 +160,9 @@ function CadastrarAgendamento() {
       setMensagemSucesso("Agendamento cadastrado com sucesso!");
 
       setTimeout(() => {
-        navigate("/agendamentos");
+        void navigate("/agendamentos");
       }, 1000);
-    } catch (erro) {
+    } catch {
       setMensagemErro(erro.message);
     } finally {
       setSalvando(false);
@@ -203,7 +203,7 @@ function CadastrarAgendamento() {
 
   // Volta para a página anterior
   function cancelarCadastro() {
-    navigate("/agendamentos");
+    void navigate("/agendamentos");
   }
 
   return (
@@ -371,9 +371,9 @@ function CadastrarAgendamento() {
 
                       {/* BOX FRETE (UC05) */}
                       <div className="frete-box p-3 rounded-3 d-flex flex-column gap-2">
-                        <label className="form-label fw-bold texto-azul-escuro mb-0">
+                        <span className="form-label fw-bold texto-azul-escuro mb-0">
                           Frete
-                        </label>
+                        </span>
                         {frete ? (
                           <>
                             <ResumoFrete frete={frete} />

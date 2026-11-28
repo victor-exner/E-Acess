@@ -41,8 +41,10 @@ public class FreteService {
     private static final BigDecimal FATOR_CUBAGEM = new BigDecimal("200");    // kg por m³
     private static final BigDecimal VALOR_MINIMO  = new BigDecimal("150.00"); // R$
 
-    // A dimensão chega como um texto só: "comprimento x largura x altura"
-    private static final String SEPARADOR_DIMENSAO = "\\s*[xX×*]\\s*";
+    // A dimensão chega como um texto só: "comprimento x largura x altura".
+    // Os espaços ao redor de cada medida são removidos depois, com trim().
+    private static final String SEPARADOR_DIMENSAO = "[xX×*]";
+    private static final BigDecimal[] SEM_MEDIDAS = new BigDecimal[0];
 
     @Autowired
     private FreteRepository freteRepository;
@@ -94,7 +96,7 @@ public class FreteService {
 
     /**
      * Preenche "erros" com os problemas encontrados e devolve as medidas
-     * [comprimento, largura, altura] convertidas (ou null se inválidas).
+     * [comprimento, largura, altura] convertidas (ou um array vazio se inválidas).
      */
     BigDecimal[] validar(Frete dados, Map<String, String> erros) {
         if (dados == null) {
@@ -113,14 +115,14 @@ public class FreteService {
     private BigDecimal[] lerDimensao(String dimensao, Map<String, String> erros) {
         if (dimensao == null || dimensao.isBlank()) {
             erros.put("dimensao", "A dimensão é obrigatória");
-            return null;
+            return SEM_MEDIDAS;
         }
 
         String[] partes = dimensao.trim().split(SEPARADOR_DIMENSAO, -1);
         if (partes.length != 3) {
             erros.put("dimensao",
                 "A dimensão deve estar no formato C x L x A (em metros). Ex.: 2,0 x 1,5 x 1,8");
-            return null;
+            return SEM_MEDIDAS;
         }
 
         String[][] campos = {
@@ -132,7 +134,8 @@ public class FreteService {
         boolean valido = true;
 
         for (int i = 0; i < 3; i++) {
-            String campo = campos[i][0], nome = campos[i][1];
+            String campo = campos[i][0];
+            String nome = campos[i][1];
             String texto = partes[i].trim();
 
             if (texto.isEmpty()) {
@@ -152,11 +155,14 @@ public class FreteService {
                 valido = false;
             }
         }
-        return valido ? medidas : null;
+        return valido ? medidas : SEM_MEDIDAS;
     }
 
     // ===== Cálculo [RN04] e formatação [RN06] =====
     Map<String, Object> calcular(Frete dados, BigDecimal[] medidas) {
+        if (medidas == null || medidas.length != 3) {
+            throw new IllegalArgumentException("Medidas inválidas: valide os dados antes de calcular");
+        }
         BigDecimal peso = BigDecimal.valueOf(dados.getPeso()).setScale(2, RoundingMode.HALF_UP);
         BigDecimal distancia = BigDecimal.valueOf(dados.getDistancia()).setScale(2, RoundingMode.HALF_UP);
 
@@ -214,7 +220,9 @@ public class FreteService {
     private static String formatarDimensao(BigDecimal[] medidas) {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < medidas.length; i++) {
-            if (i > 0) sb.append(" x ");
+            if (i > 0) {
+                sb.append(" x ");
+            }
             sb.append(medidas[i].stripTrailingZeros().toPlainString().replace('.', ','));
         }
         return sb.toString();

@@ -77,7 +77,7 @@ function EditarAgendamento() {
       }
     }
 
-    carregarAgendamento();
+    void carregarAgendamento();
   }, [id]);
 
   // Atualiza o campo alterado
@@ -451,9 +451,9 @@ function EditarAgendamento() {
 
                         {/* BOX FRETE (UC05) */}
                         <div className="frete-box p-3 rounded-3 d-flex flex-column gap-2">
-                          <label className="form-label fw-bold texto-azul-escuro mb-0">
+                          <span className="form-label fw-bold texto-azul-escuro mb-0">
                             Frete
-                          </label>
+                          </span>
                           {agendamento.frete ? (
                             <ResumoFrete frete={agendamento.frete} />
                           ) : (
