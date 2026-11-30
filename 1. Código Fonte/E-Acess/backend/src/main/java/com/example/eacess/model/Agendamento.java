@@ -47,9 +47,13 @@ public class Agendamento{
     @Column(nullable = false)
     private boolean coleta;
 
-    // UC05 - Simular Frete [RN05]: no máximo um frete por agendamento.
-    // orphanRemoval apaga o frete antigo quando ele é substituído.
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    /**
+     * Frete vinculado (UC05 - Simular Frete) [RN05]: no máximo um por
+     * agendamento. orphanRemoval apaga o frete antigo quando ele é
+     * substituído.
+     */
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true,
+        fetch = FetchType.EAGER)
     @JoinColumn(name = "frete_id", unique = true)
     private Frete frete;
 
@@ -118,11 +122,21 @@ public class Agendamento{
         this.coleta = coleta;
     }
 
+    /**
+     * Devolve o frete vinculado (UC05).
+     *
+     * @return o frete, ou null se não houver
+     */
     public Frete getFrete() {
         return frete;
     }
 
-    public void setFrete(Frete frete) {
-        this.frete = frete;
+    /**
+     * Vincula ou substitui o frete (UC05) [RN05].
+     *
+     * @param novoFrete o frete a vincular
+     */
+    public void setFrete(final Frete novoFrete) {
+        this.frete = novoFrete;
     }
 }
